@@ -1,11 +1,42 @@
 {
-  "cleanUrls": true,
-  "trailingSlash": false,
-  "rewrites": [
+  "redirects": [
     {
-      "source": "/",
-      "destination": "/index.html"
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
     },
+    {
+      "source": "/work.html",
+      "destination": "/work",
+      "permanent": true
+    },
+    {
+      "source": "/about.html",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/services.html",
+      "destination": "/services",
+      "permanent": true
+    },
+    {
+      "source": "/contact.html",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/review.html",
+      "destination": "/review",
+      "permanent": true
+    },
+    {
+      "source": "/pricing.html",
+      "destination": "/pricing",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
     {
       "source": "/work",
       "destination": "/work.html"
@@ -23,16 +54,16 @@
       "destination": "/duo.html"
     },
     {
-      "source": "/pricing",
-      "destination": "/pricing.html"
+      "source": "/contact",
+      "destination": "/contact.html"
     },
     {
       "source": "/review",
       "destination": "/review.html"
     },
     {
-      "source": "/contact",
-      "destination": "/contact.html"
+      "source": "/pricing",
+      "destination": "/pricing.html"
     }
   ]
 }
