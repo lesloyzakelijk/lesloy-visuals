@@ -64,6 +64,10 @@
     {
       "source": "/pricing",
       "destination": "/pricing.html"
+    },
+    {
+      "source": "/zonderjou",
+      "destination": "/zonderjou.html"
     }
   ]
 }
