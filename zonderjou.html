@@ -70,6 +70,67 @@ footer a{color:#fff;text-decoration:none;margin-left:16px}
 @keyframes confettiFloat{0%,100%{translate:0 0;rotate:0deg}50%{translate:12px -26px;rotate:28deg}}
 @media(max-width:700px){.topbar{padding:20px 6vw}.hero{padding-top:100px}.float-bubble{width:42vw;opacity:.55}.bubble-back{left:-15%;top:23%}.bubble-front{right:-17%;top:49%}.timer-wrap{padding:22px 12px 20px;border-radius:20px}.timer{gap:4px}.num{font-size:clamp(32px,9vw,54px)}.unit small{font-size:7px;letter-spacing:.13em}.date{margin-bottom:28px}.main-title{font-size:clamp(54px,15vw,92px)}.below{padding:75px 24px}footer{flex-direction:column}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+
+/* ALBUM WORLD V2 — richer depth, glossy objects, dimensional type */
+.scene{background:
+ radial-gradient(ellipse at 50% 12%,#f0d7ff 0%,#d7b0f0 24%,#b987df 54%,#8865b4 100%)}
+.scene:before{
+ background:
+ radial-gradient(ellipse at 8% 30%,#fff2ff 0 5%,#f0d7ff99 12%,transparent 29%),
+ radial-gradient(ellipse at 92% 23%,#fff0ff 0 5%,#e8c9fa99 13%,transparent 30%),
+ radial-gradient(ellipse at 50% 100%,#f5dfff 0 8%,#d5a9ed99 22%,transparent 42%),
+ radial-gradient(ellipse at 25% 78%,#f4ddff99 0 7%,transparent 27%),
+ radial-gradient(ellipse at 78% 72%,#eed4ff99 0 7%,transparent 28%);
+ filter:blur(24px);animation:cloudDrift 28s ease-in-out infinite alternate}
+.scene:after{background-size:120px 120px;opacity:.32}
+.hero{transform-style:preserve-3d}
+.main-title{
+ text-shadow:
+  0 2px 0 #f5e8ff,0 4px 0 #e7d2f7,0 7px 0 #c6a0e3,
+  0 10px 0 #a77acb,0 18px 26px #57377755;
+ filter:drop-shadow(0 10px 14px #704a9650)
+}
+.timer-wrap{
+ background:linear-gradient(145deg,#ffffff60 0%,#ffffff20 38%,#b88cdb30 100%);
+ border:1px solid #ffffffa8;
+ box-shadow:0 30px 75px #56347745,inset 0 2px 0 #ffffffd9,inset 0 -12px 25px #9a6ac522;
+ transform:translateZ(35px)
+}
+.num{
+ text-shadow:0 1px 0 #fff,0 3px 0 #e8d5f7,0 6px 0 #bd98dc,0 11px 22px #59347766;
+}
+.float-bubble{
+ background:
+ radial-gradient(ellipse at 25% 16%,#ffffff 0%,#e8f8ff 4%,transparent 24%),
+ linear-gradient(145deg,#d5f1ff 0%,#a9ddfa 28%,#83c8f0 62%,#5ba6d9 100%);
+ border:1px solid #ffffffa8;
+ box-shadow:
+ inset 13px 15px 25px #ffffffc9,
+ inset -20px -24px 32px #438cc477,
+ inset 2px 2px 5px #fff,
+ 0 18px 25px #4e347b30,
+ 0 45px 80px #49306b55;
+ filter:drop-shadow(0 15px 20px #57387935);
+}
+.float-bubble:before{
+ content:"";position:absolute;inset:8% 13% auto;height:22%;border-radius:50%;
+ background:linear-gradient(180deg,#ffffffb8,transparent);filter:blur(8px)
+}
+.bubble-back{left:-8%;top:17%;transform:rotate(-13deg) translateZ(-40px);opacity:.88}
+.bubble-front{right:-8%;top:43%;transform:rotate(12deg) translateZ(55px)}
+.heart{filter:drop-shadow(0 12px 7px #477ba877) drop-shadow(0 0 18px #ffffff88);transform:translate(-50%,-50%) translateZ(75px)}
+.confetti{box-shadow:0 2px 2px #8c65ad55,0 7px 18px #ffffff99;transform-style:preserve-3d}
+.c1{width:9px;height:29px}.c2{width:14px;height:38px}.c3{width:8px;height:25px}.c4{width:11px;height:33px}
+@keyframes bubbleFloatA{0%,100%{translate:0 0;rotate:-5deg}50%{translate:12px -28px;rotate:1deg}}
+@keyframes bubbleFloatB{0%,100%{translate:0 0;rotate:5deg}50%{translate:-14px 22px;rotate:-2deg}}
+.bubble-back{animation:bubbleFloatA 10s ease-in-out infinite}
+.bubble-front{animation:bubbleFloatB 12s ease-in-out infinite}
+@media(max-width:700px){
+ .bubble-back{left:-19%;top:19%;opacity:.48}
+ .bubble-front{right:-20%;top:48%;opacity:.55}
+ .timer-wrap{backdrop-filter:blur(20px)}
+}
+
 </style>
 </head>
 <body>
@@ -127,5 +188,29 @@ function tick(){
 }
 tick();setInterval(tick,1000);
 </script>
+
+<script>
+(()=>{
+ const scene=document.querySelector('.scene');
+ if(!scene || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+ let raf=0;
+ scene.addEventListener('pointermove',e=>{
+   const x=(e.clientX/innerWidth-.5), y=(e.clientY/innerHeight-.5);
+   if(raf) cancelAnimationFrame(raf);
+   raf=requestAnimationFrame(()=>{
+     const back=scene.querySelector('.bubble-back'), front=scene.querySelector('.bubble-front'), heart=scene.querySelector('.heart');
+     if(back) back.style.marginLeft=(x*-18)+'px';
+     if(front) front.style.marginRight=(x*-24)+'px';
+     if(heart) heart.style.marginTop=(y*-9)+'px';
+   });
+ });
+ scene.addEventListener('pointerleave',()=>{
+   ['.bubble-back','.bubble-front','.heart'].forEach(sel=>{
+     const el=scene.querySelector(sel);if(el){el.style.marginLeft='';el.style.marginRight='';el.style.marginTop=''}
+   });
+ });
+})();
+</script>
+
 </body>
 </html>
