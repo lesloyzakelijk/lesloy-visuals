@@ -46,6 +46,10 @@ button,a{font:inherit}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:999px;background:#fff;color:#79569b;text-decoration:none;font-size:9px;font-weight:900;letter-spacing:.13em;box-shadow:0 8px 22px #66438a35;transition:transform .2s,box-shadow .2s}
 .btn:hover{transform:translateY(-3px);box-shadow:0 14px 28px #66438a55}
 .btn.alt{background:#75bfe9;color:#fff}
+.preview-btn{background:linear-gradient(135deg,#fff,#e9d8fa);color:#76519a;border:1px solid #ffffffb8;cursor:pointer}
+.preview-btn .play-icon{font-size:13px;margin-right:8px}
+.preview-btn.is-playing{background:#8bcdf2;color:#fff}
+.preview-note{font-size:8px;font-weight:800;letter-spacing:.18em;color:#fff;margin:12px 0 0;text-align:center;opacity:.9}
 .btn.disabled{opacity:.62;pointer-events:none}
 .float-bubble{position:absolute;z-index:1;width:clamp(180px,26vw,360px);aspect-ratio:1.35/1;border-radius:32% 32% 30% 30%;background:linear-gradient(145deg,#bce7ff 0%,#8bcdf2 42%,#65afe0 100%);box-shadow:inset 12px 12px 25px #ffffff9c,inset -16px -20px 28px #4e99ca70,0 35px 65px #67428d42;filter:drop-shadow(0 10px 14px #68438b22);opacity:.95}
 .float-bubble:after{content:"";position:absolute;bottom:-7%;left:17%;width:24%;height:24%;background:linear-gradient(145deg,#9bd9fb,#66b4e7);clip-path:polygon(0 0,100% 0,12% 100%);transform:rotate(8deg);filter:drop-shadow(4px 5px 3px #4c83b055)}
@@ -158,12 +162,52 @@ button,a{font:inherit}
       </div>
       <p class="timer-date">18.12.2026 · 00:00 CET</p>
       <div class="actions">
-        <a class="btn disabled" id="spotify" href="#" aria-disabled="true">SPOTIFY PRE-SAVE BINNENKORT</a>
-        <a class="btn alt disabled" id="apple" href="#" aria-disabled="true">APPLE MUSIC BINNENKORT</a>
+        <button class="btn preview-btn" id="previewButton" type="button" aria-pressed="false">
+          <span class="play-icon" aria-hidden="true">▶</span><span id="previewButtonText">BELUISTER PREVIEW</span>
+        </button>
       </div>
+      <audio id="songPreview" preload="none">
+        <source src="/audio/zonder-jou-preview.wav" type="audio/wav">
+      </audio>
+      <p class="preview-note" id="previewNote">LUISTER EEN KLEIN STUKJE VAN ZONDER JOU</p>
     </section>
   </main>
 </section>
+<script>
+(()=>{
+ const audio=document.getElementById('songPreview');
+ const button=document.getElementById('previewButton');
+ const label=document.getElementById('previewButtonText');
+ const note=document.getElementById('previewNote');
+ if(!audio||!button)return;
+ button.addEventListener('click',async()=>{
+   if(audio.paused){
+     try{
+       await audio.play();
+       button.classList.add('is-playing');
+       button.setAttribute('aria-pressed','true');
+       button.querySelector('.play-icon').textContent='Ⅱ';
+       label.textContent='PAUZEER PREVIEW';
+       note.textContent='NU AAN HET AFSPELEN · ZONDER JOU';
+     }catch(e){note.textContent='PREVIEW KON NIET WORDEN AFGESPEELD';}
+   }else{
+     audio.pause();
+     button.classList.remove('is-playing');
+     button.setAttribute('aria-pressed','false');
+     button.querySelector('.play-icon').textContent='▶';
+     label.textContent='VERDER LUISTEREN';
+     note.textContent='LUISTER EEN KLEIN STUKJE VAN ZONDER JOU';
+   }
+ });
+ audio.addEventListener('ended',()=>{
+   button.classList.remove('is-playing');
+   button.setAttribute('aria-pressed','false');
+   button.querySelector('.play-icon').textContent='▶';
+   label.textContent='BELUISTER OPNIEUW';
+   note.textContent='LUISTER EEN KLEIN STUKJE VAN ZONDER JOU';
+ });
+})();
+</script>
 <script>
 const releaseAt=new Date('2026-12-18T00:00:00+01:00').getTime();
 function tick(){
