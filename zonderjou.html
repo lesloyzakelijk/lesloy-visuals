@@ -268,6 +268,63 @@ button,a{font:inherit}
 </script>
 <script>
 (()=>{
+ const button=document.getElementById('shareButton');
+ const note=document.getElementById('shareNote');
+ if(!button) return;
+ const pageUrl='https://lesloyvisuals.nl/zonderjou';
+ async function copyLink(){
+   try{
+     if(navigator.clipboard && window.isSecureContext){
+       await navigator.clipboard.writeText(pageUrl);
+       return true;
+     }
+   }catch(e){}
+   try{
+     const field=document.createElement('textarea');
+     field.value=pageUrl;
+     field.setAttribute('readonly','');
+     field.style.position='fixed';
+     field.style.opacity='0';
+     document.body.appendChild(field);
+     field.select();
+     const copied=document.execCommand('copy');
+     field.remove();
+     return copied;
+   }catch(e){return false;}
+ }
+ button.addEventListener('click',async()=>{
+   button.disabled=true;
+   if(note) note.textContent='EVEN DELEN...';
+   try{
+     if(typeof navigator.share==='function'){
+       await navigator.share({
+         title:'LESLOY — ZONDER JOU',
+         text:'Beluister de preview en pre-save ZONDER JOU! 💜',
+         url:pageUrl
+       });
+       if(note) note.textContent='BEDANKT VOOR HET DELEN 💜';
+     }else{
+       const copied=await copyLink();
+       if(note) note.textContent=copied?'LINK GEKOPIEERD! DEEL HEM MET JE VRIENDEN 💜':'KOPIEER DE LINK: lesloyvisuals.nl/zonderjou';
+       if(!copied) window.prompt('Kopieer deze link:',pageUrl);
+     }
+   }catch(error){
+     if(error && error.name==='AbortError'){
+       if(note) note.textContent='DELEN GEANNULEERD';
+     }else{
+       const copied=await copyLink();
+       if(note) note.textContent=copied?'LINK GEKOPIEERD! 💜':'KOPIEER DE LINK: lesloyvisuals.nl/zonderjou';
+       if(!copied) window.prompt('Kopieer deze link:',pageUrl);
+     }
+   }finally{
+     button.disabled=false;
+   }
+ });
+})();
+</script>
+
+<script>
+(()=>{
  const releaseAt=new Date('2026-12-18T00:00:00+01:00').getTime();
  const presave=document.getElementById('presaveButton');
  const status=document.getElementById('statusLabel');
