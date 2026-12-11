@@ -77,6 +77,58 @@ body.intro-lock{overflow:hidden}
 @media(max-width:600px){.chat-stage{height:min(650px,82svh);transform:rotateX(3deg) rotateY(-4deg)}.chat-msg{font-size:10px}.chat-phone{border-radius:34px}.chat-screen{border-radius:26px}}
 @media(prefers-reduced-motion:reduce){.chat-stage,.chat-particle,.chat-world:before,.chat-world:after{animation:none!important}.chat-msg{animation:none;opacity:1;transform:none}}
 
+
+/* V2: surreal floating-message universe (no phone frame) */
+.chat-intro{background:radial-gradient(ellipse at 50% 48%,#59427f 0%,#241832 46%,#090711 100%)}
+.chat-world{background:
+ radial-gradient(ellipse at 18% 72%,#d1aaff35,transparent 30%),
+ radial-gradient(ellipse at 82% 18%,#8bc9ff25,transparent 30%),
+ radial-gradient(ellipse at 50% 110%,#a56bff25,transparent 45%)}
+.chat-world:before,.chat-world:after{width:75vw;height:75vw;filter:blur(100px);background:#b99aff30}
+.chat-stage{width:min(1000px,96vw);height:min(760px,88svh);filter:none;transform-style:preserve-3d;animation:world-arrive 1.5s cubic-bezier(.16,.8,.2,1) both}
+.chat-phone{inset:0;border:0;border-radius:0;padding:0;background:transparent;box-shadow:none}
+.chat-screen{overflow:visible;border-radius:0;background:transparent;color:#fff;display:block}
+.chat-status,.chat-head,.chat-composer{display:none}
+.chat-body{position:absolute;inset:0;padding:0;display:block;overflow:visible;background:transparent;transform-style:preserve-3d}
+.chat-day{position:absolute;top:5%;left:50%;transform:translateX(-50%) translateZ(100px);background:#ffffff18;color:#fff;border:1px solid #ffffff30;backdrop-filter:blur(14px);font-size:9px;letter-spacing:.24em;padding:9px 16px}
+.chat-msg{position:absolute;max-width:min(390px,72vw);padding:17px 21px 13px;border-radius:22px;font-size:clamp(13px,1.55vw,18px);line-height:1.35;backdrop-filter:blur(18px);border:1px solid #ffffff60;box-shadow:0 22px 65px #08051270,inset 0 1px 0 #ffffff90;transform-style:preserve-3d;animation:float-message .8s cubic-bezier(.16,.8,.2,1) both}
+.chat-msg.them{background:linear-gradient(135deg,#ffffff38,#c5a9ed20);color:#fff;border-top-left-radius:5px}
+.chat-msg.me{background:linear-gradient(135deg,#a8f0db48,#6bc4ff20);color:#fff;border-top-right-radius:5px}
+.chat-msg small{color:#ffffffa8;font-size:9px;margin-top:8px}
+.chat-msg:nth-child(2){top:17%;left:9%;transform:translateZ(70px) rotateY(12deg)}
+.chat-msg:nth-child(3){top:29%;right:9%;transform:translateZ(150px) rotateY(-12deg)}
+.chat-msg:nth-child(4){top:42%;left:3%;transform:translateZ(210px) rotateY(14deg)}
+.chat-msg:nth-child(5){top:55%;right:3%;transform:translateZ(110px) rotateY(-15deg)}
+.chat-msg:nth-child(6){top:67%;left:12%;transform:translateZ(240px) rotateY(10deg)}
+.chat-msg:nth-child(7){top:77%;right:10%;transform:translateZ(170px) rotateY(-10deg)}
+.chat-msg:nth-child(n+8){left:50%;top:48%;transform:translate(-50%,-50%) translateZ(280px) scale(1.08);z-index:4}
+.chat-typing{position:absolute;left:50%;top:50%;transform:translateZ(250px);background:#ffffff30;border:1px solid #ffffff60;backdrop-filter:blur(12px)}
+.chat-choice{position:absolute;z-index:20;left:50%;bottom:3%;transform:translateX(-50%);width:min(620px,94vw);background:#171025aa;border:1px solid #ffffff35;border-radius:24px;backdrop-filter:blur(20px);padding:14px;box-shadow:0 20px 70px #0008}
+.chat-choice button{font-size:12px;padding:12px 18px;border-radius:24px;background:#ffffff20;color:#fff;border-color:#ffffff60}
+.chat-choice button:hover{background:#ffffff40}
+.chat-lyric{z-index:12;top:50%;width:min(900px,90vw);font-size:clamp(27px,6vw,66px);text-transform:uppercase;letter-spacing:-.06em;text-shadow:0 10px 55px #05020c}
+.chat-footer{bottom:2%;z-index:2;letter-spacing:.38em;color:#ffffff9c}
+.chat-reveal{background:radial-gradient(ellipse at center,#a48ac9 0%,#342348 55%,#090711 100%)}
+.chat-reveal img{width:min(58vw,430px);box-shadow:0 45px 130px #05020cbb,0 0 80px #dfc5ff40}
+.chat-reveal strong{letter-spacing:.04em}
+.chat-particle{width:4px;height:4px;box-shadow:0 0 22px #e6d7ff}
+@keyframes world-arrive{from{opacity:0;transform:scale(.78) rotateX(18deg)}to{opacity:1;transform:scale(1) rotateX(0)}}
+@keyframes float-message{0%{opacity:0;filter:blur(10px);transform:translateY(45px) translateZ(-180px) scale(.7)}70%{opacity:1;filter:blur(0)}100%{opacity:1}}
+@media(max-width:600px){
+ .chat-stage{width:100vw;height:84svh}
+ .chat-msg{max-width:78vw;padding:13px 15px 10px;font-size:12px}
+ .chat-msg:nth-child(2){top:13%;left:3%}
+ .chat-msg:nth-child(3){top:26%;right:2%}
+ .chat-msg:nth-child(4){top:39%;left:2%}
+ .chat-msg:nth-child(5){top:52%;right:2%}
+ .chat-msg:nth-child(6){top:65%;left:3%}
+ .chat-msg:nth-child(7){top:76%;right:3%}
+ .chat-choice{bottom:1%;padding:10px 8px}
+ .chat-choice button{font-size:10px;padding:10px 12px}
+ .chat-day{top:3%}
+ .chat-footer{display:none}
+}
+
   </style>
 </head>
 <body class="intro-lock">
@@ -118,10 +170,10 @@ body.intro-lock{overflow:hidden}
   await wait(450); msg('Ben je nog wakker?','them','23:41'); await wait(650); await typing(); msg('Ja, wat is er?','me','23:42');
   await wait(650); await typing(); msg('Ik heb het gevoel dat het niet meer goed gaat tussen ons.','them','23:43');
   await wait(600); await typing(); msg('We hadden toch plannen voor de toekomst?','me','23:44');
-  await wait(650); await typing(); msg('Die zijn nu kapot. Ik weet niet hoe we hier nog uitkomen.','them','23:45');
+  await wait(650); await typing(); msg('Ik dacht echt dat we samen oud zouden worden.','them','23:45');
   await wait(650); choice.classList.add('show');
   const selected=await new Promise(resolve=>{let done=false;const finish=v=>{if(done)return;done=true;choice.classList.remove('show');resolve(v)};choice.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>finish(b.dataset.answer),{once:true}));setTimeout(()=>finish('Ik denk dat het beter is als we eerlijk zijn.'),2600)});
-  msg(selected,'me','23:46'); await wait(550); await typing(); msg('Ik kan je niet geven wat je verdient.','them','23:47');
+  msg(selected,'me','23:46'); await wait(550); await typing(); msg('Ik heb je alle kansen gegeven, maar je koos steeds opnieuw voor iemand anders.','them','23:47');
   await wait(650); await typing(); msg('Maar ik hoef niet te weten wat jij nu denkt.','me','23:48');
   await wait(800); online.textContent='laatst online 23:48';
   lyric.textContent='Het is beter zonder jou.';lyric.classList.add('show'); await wait(2200);
@@ -129,6 +181,8 @@ body.intro-lock{overflow:hidden}
   intro.querySelector('.chat-stage').style.transition='transform 1s ease,opacity 1s ease';intro.querySelector('.chat-stage').style.transform='scale(1.25) rotateY(18deg)';intro.querySelector('.chat-stage').style.opacity='0';
   await wait(450);reveal.classList.add('show');await wait(2600);intro.classList.add('out');document.body.classList.remove('intro-lock');await wait(1100);intro.remove();
  }
+ const stage=document.getElementById('chatStage');
+ intro.addEventListener('pointermove',e=>{const x=(e.clientX/innerWidth-.5),y=(e.clientY/innerHeight-.5);stage.style.transform=`rotateY(${x*8}deg) rotateX(${-y*6}deg)`;});
  run();
 })();
 </script>
